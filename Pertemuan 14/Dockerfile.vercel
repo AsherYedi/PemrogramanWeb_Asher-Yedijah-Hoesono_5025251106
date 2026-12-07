@@ -1,0 +1,14 @@
+FROM dunglas/frankenphp:1-php8.4-alpine
+WORKDIR /app
+RUN install-php-extensions pdo_mysql gd \
+    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+COPY api/php.ini /usr/local/etc/php/conf.d/99-ppdb.ini
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+RUN apk add --no-cache unzip
+COPY composer.json ./
+RUN composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+COPY api ./api
+COPY public ./public
+COPY Caddyfile /etc/caddy/Caddyfile
+ENV PORT=80 APP_REQUIRE_DB=1
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

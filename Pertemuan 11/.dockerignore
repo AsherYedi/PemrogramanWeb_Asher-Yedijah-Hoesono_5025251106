@@ -1,0 +1,7 @@
+.git
+.vercel
+.env
+.env.*
+vendor
+*.local.json
+docs
