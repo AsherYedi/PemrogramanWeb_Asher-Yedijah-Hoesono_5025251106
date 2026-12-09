@@ -6,11 +6,11 @@ Kelas: Pemrograman Web (B)
 
 ## Anggota kelompok
 
-| Nama | NRP | Kontribusi |
-| --- | --- | --- |
-| Asher Yedijah Hoesono | 5025251106 | Desain antarmuka di Figma dan pengembangan kode |
-| Nabil Khairie | 5025251066 | Pengembangan kode dan deployment |
-| Benedictus Imanuel Wicaksono | 5025251039 | Penyusunan PRD dan pengembangan kode |
+| Nama                         | NRP        | Kontribusi                                      |
+| ---------------------------- | ---------- | ----------------------------------------------- |
+| Asher Yedijah Hoesono        | 5025251106 | Desain antarmuka di Figma dan pengembangan kode |
+| Nabil Khairie                | 5025251066 | Pengembangan kode dan deployment                |
+| Benedictus Imanuel Wicaksono | 5025251039 | Penyusunan PRD dan pengembangan kode            |
 
 ## 1. Gambaran proyek
 
@@ -24,15 +24,15 @@ Ruang lingkup proyek mencakup administrasi pasien dan pencatatan pemeriksaan das
 
 Aplikasi menggunakan PHP native dengan arsitektur monolitik. Setiap halaman ditangani oleh berkas PHP sesuai modulnya, sementara fungsi yang dipakai bersama ditempatkan di direktori `app/`. Dengan struktur ini, aplikasi dapat dijalankan pada server lokal tanpa proses kompilasi aset atau pemasangan framework tambahan.
 
-| Bagian | Teknologi |
-| --- | --- |
-| Antarmuka | HTML5, CSS3, Bootstrap 5.3.3, Bootstrap Icons 1.11.3 |
-| Desain UI | Figma; tipografi DM Sans dan Manrope |
-| Interaksi | JavaScript native |
-| Backend | PHP 8.0 atau lebih baru |
-| Basis data | MySQL/MariaDB, InnoDB, utf8mb4 |
-| Akses basis data | PDO dengan prepared statement |
-| Server lokal | Apache (XAMPP), zona waktu Asia/Jakarta |
+| Bagian           | Teknologi                                            |
+| ---------------- | ---------------------------------------------------- |
+| Antarmuka        | HTML5, CSS3, Bootstrap 5.3.3, Bootstrap Icons 1.11.3 |
+| Desain UI        | Figma; tipografi DM Sans dan Manrope                 |
+| Interaksi        | JavaScript native                                    |
+| Backend          | PHP 8.0 atau lebih baru                              |
+| Basis data       | MySQL/MariaDB, InnoDB, utf8mb4                       |
+| Akses basis data | PDO dengan prepared statement                        |
+| Server lokal     | Apache (XAMPP), zona waktu Asia/Jakarta              |
 
 Pengaturan warna dan komponen antarmuka dipusatkan pada `assets/css/app.css`. Formulir mengikuti pola Post/Redirect/Get agar refresh halaman tidak mengirim ulang formulir. Pemeriksaan sesi, peran pengguna, koneksi basis data, dan fungsi pembantu dipisahkan dari halaman tampilan.
 
@@ -40,15 +40,15 @@ Pengaturan warna dan komponen antarmuka dipusatkan pada `assets/css/app.css`. Fo
 
 Pengunjung umum dapat melihat informasi klinik dan jadwal dokter aktif tanpa akun. Untuk melakukan pengelolaan data internal, pengguna harus masuk sebagai petugas pendaftaran atau administrator.
 
-| Fitur | Publik | Petugas | Admin |
-| --- | --- | --- | --- |
-| Beranda dan jadwal publik | Lihat | Lihat | Lihat |
-| Dashboard | — | Lihat | Lihat |
-| Pasien | — | Lihat, tambah, ubah | Lihat, tambah, ubah, hapus |
-| Dokter | — | Lihat | CRUD |
-| Jadwal praktik | — | Lihat | CRUD |
-| Kunjungan | — | CRUD sesuai status | CRUD sesuai status |
-| Kata sandi sendiri | — | Ubah | Ubah |
+| Fitur                     | Publik | Petugas             | Admin                      |
+| ------------------------- | ------ | ------------------- | -------------------------- |
+| Beranda dan jadwal publik | Lihat  | Lihat               | Lihat                      |
+| Dashboard                 | —      | Lihat               | Lihat                      |
+| Pasien                    | —      | Lihat, tambah, ubah | Lihat, tambah, ubah, hapus |
+| Dokter                    | —      | Lihat               | CRUD                       |
+| Jadwal praktik            | —      | Lihat               | CRUD                       |
+| Kunjungan                 | —      | CRUD sesuai status  | CRUD sesuai status         |
+| Kata sandi sendiri        | —      | Ubah                | Ubah                       |
 
 Hak akses tidak hanya dibedakan melalui tampilan menu. Berdasarkan rancangan implementasi kelompok, pemeriksaan peran juga dilakukan di sisi PHP sebelum operasi dijalankan.
 
@@ -98,13 +98,13 @@ Validasi antarmuka menggunakan HTML dan JavaScript, tetapi setiap masukan diperi
 
 Basis data `ambacare_clinic` menggunakan lima tabel utama dengan relasi kunci asing. Pemisahan tabel dimaksudkan untuk mengurangi pengulangan data, misalnya informasi dokter pada kunjungan diperoleh melalui jadwal praktik, bukan disimpan lagi pada setiap transaksi.
 
-| Tabel | Isi | Kunci dan relasi |
-| --- | --- | --- |
-| `users` | Akun administrator dan petugas | `id`, `username` unik, `password_hash`, `role` |
-| `dokter` | Data tenaga medis | `id`, `no_sip` unik |
-| `pasien` | Identitas dan informasi medis dasar | `id`, `nik` unik |
-| `jadwal_praktik` | Hari, jam, ruangan, kuota | `id`, `dokter_id` → `dokter.id` |
-| `kunjungan` | Antrean, keluhan, diagnosis, tindakan, status | `id`, `pasien_id` → `pasien.id`, `jadwal_id` → `jadwal_praktik.id` |
+| Tabel            | Isi                                           | Kunci dan relasi                                                   |
+| ---------------- | --------------------------------------------- | ------------------------------------------------------------------ |
+| `users`          | Akun administrator dan petugas                | `id`, `username` unik, `password_hash`, `role`                     |
+| `dokter`         | Data tenaga medis                             | `id`, `no_sip` unik                                                |
+| `pasien`         | Identitas dan informasi medis dasar           | `id`, `nik` unik                                                   |
+| `jadwal_praktik` | Hari, jam, ruangan, kuota                     | `id`, `dokter_id` → `dokter.id`                                    |
+| `kunjungan`      | Antrean, keluhan, diagnosis, tindakan, status | `id`, `pasien_id` → `pasien.id`, `jadwal_id` → `jadwal_praktik.id` |
 
 ```text
 dokter (1) ────── (N) jadwal_praktik
@@ -122,15 +122,15 @@ Pada proses `simpan_kunjungan()` di `app/kunjungan.php`, transaksi menggunakan `
 
 ## 7. Keamanan aplikasi
 
-| Aspek | Mekanisme yang dijelaskan dalam dokumentasi implementasi |
-| --- | --- |
-| SQL injection | PDO prepared statement dan emulasi query dinonaktifkan |
-| XSS | Penyandian keluaran dinamis melalui `htmlspecialchars` |
-| CSRF | Token acak 32 bita per sesi dan verifikasi pada permintaan POST |
-| Kata sandi | Hash kata sandi menggunakan fungsi bawaan PHP |
-| Sesi | Regenerasi session ID setelah login, cookie HttpOnly dan SameSite |
-| Otorisasi | Pemeriksaan sesi dan peran pengguna di server |
-| Berkas internal | `.htaccess` pada direktori `app/` dan `database/` |
+| Aspek           | Mekanisme yang dijelaskan dalam dokumentasi implementasi          |
+| --------------- | ----------------------------------------------------------------- |
+| SQL injection   | PDO prepared statement dan emulasi query dinonaktifkan            |
+| XSS             | Penyandian keluaran dinamis melalui `htmlspecialchars`            |
+| CSRF            | Token acak 32 bita per sesi dan verifikasi pada permintaan POST   |
+| Kata sandi      | Hash kata sandi menggunakan fungsi bawaan PHP                     |
+| Sesi            | Regenerasi session ID setelah login, cookie HttpOnly dan SameSite |
+| Otorisasi       | Pemeriksaan sesi dan peran pengguna di server                     |
+| Berkas internal | `.htaccess` pada direktori `app/` dan `database/`                 |
 
 ## 8. Menjalankan aplikasi secara lokal
 
@@ -288,4 +288,4 @@ Pada proyek ini, bagian yang saya kerjakan bersama kelompok adalah perancangan U
 
 Dari proyek AmbaCare, kami mempelajari bagaimana sebuah antarmuka web dihubungkan dengan pengelolaan data relasional, validasi aturan bisnis, autentikasi, dan alur transaksi. Rancangan klinik ini tidak hanya membutuhkan formulir CRUD, tetapi juga konsistensi jadwal, kuota, nomor antrean, dan status kunjungan.
 
-Laporan ini disusun berdasarkan dokumentasi proyek bersama yang dibagikan oleh Benedictus Imanuel Wicaksono dan aset desain kelompok. Deskripsi implementasi mengikuti bahan tersebut; pengujian source code dan deployment tidak dilakukan ulang dalam penyusunan paket dokumentasi ini.
+Deskripsi implementasi mengikuti bahan tersebut; pengujian source code dan deployment tidak dilakukan ulang dalam penyusunan paket dokumentasi ini.
