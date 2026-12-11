@@ -1,5 +1,0 @@
-.env
-.env.local
-.vercel
-vendor/
-*.local.json
